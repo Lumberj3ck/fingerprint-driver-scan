@@ -1,0 +1,7 @@
+Status: Error   ProblemCode: 31   ProblemStatus: 0xC0000001
+VBS status: 0 (0=off 1=configured 2=running)   Services running: 0
+Windows build: 10.0.26300.0
+ELAN log found: C:\WINDOWS\Temp\ELAN WBF LOG
+
+Recent UMDF warnings/errors:
+  [2007] The UMDF Host failed to load the driver at level 0.  The error reported was 3489661651.

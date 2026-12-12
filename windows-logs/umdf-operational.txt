@@ -1,0 +1,150 @@
+
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 1008
+LevelDisplayName : Information
+Message          : The host process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has been shutdown.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2901
+LevelDisplayName : Information
+Message          : The UMDF Host ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has shutdown.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2900
+LevelDisplayName : Information
+Message          : The UMDF Host ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has been asked to shutdown.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 1006
+LevelDisplayName : Information
+Message          : The host process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) is being asked to shutdown.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2007
+LevelDisplayName : Error
+Message          : The UMDF Host failed to load the driver at level 0.  The error reported was 3489661651.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2101
+LevelDisplayName : Information
+Message          : Completed a Pnp or Power operation (27, 9) for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5 with status 0x0.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2106
+LevelDisplayName : Information
+Message          : Received a Pnp or Power operation (27, 9) for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5 which was completed by the lower drivers with status 0x0
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2105
+LevelDisplayName : Information
+Message          : Forwarded a Pnp or Power operation (27, 9) for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5 to the lower driver with status 0xC00000BB
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2100
+LevelDisplayName : Information
+Message          : Received a Pnp or Power operation (27, 9) for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\Windows\System32\WUDFx02000.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\WINDOWS\System32\msvcp_win.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\WINDOWS\System32\OLEAUT32.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\Windows\System32\dbghelp.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\Windows\System32\CRYPTBASE.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\WINDOWS\system32\rsaenh.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\Windows\System32\CRYPTSP.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\Windows\System32\UMPDC.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\WINDOWS\SYSTEM32\powrprof.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\WINDOWS\System32\SETUPAPI.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\WINDOWS\System32\ADVAPI32.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module c:\windows\system32\drivers\umdf\wbfusbdriver.dll while loading drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2005
+LevelDisplayName : Verbose
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has loaded module C:\Windows\System32\WUDFx02000.dll while loading drivers for device NULL.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2004
+LevelDisplayName : Verbose
+Message          : The UMDF Host is loading driver WbfUsbDriver at level 0 for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2010
+LevelDisplayName : Information
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has successfully loaded drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2003
+LevelDisplayName : Information
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) has been asked to load drivers for device USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 1004
+LevelDisplayName : Information
+Message          : The host process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) started successfully.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2001
+LevelDisplayName : Information
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) started successfully.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 2000
+LevelDisplayName : Information
+Message          : The UMDF Host Process ({44aa7637-6b83-46ed-8146-31b2d6f263e1}) is starting up.
+
+TimeCreated      : 12/12/2026 9:25:13 PM
+Id               : 1003
+LevelDisplayName : Information
+Message          : The Driver Manager service is starting a host process for device USB.VID_04F3&PID_0903.6&1C4D2F9B&0&5.
+
+
+
+

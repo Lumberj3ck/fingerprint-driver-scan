@@ -1,0 +1,11 @@
+
+KeyName                                  Data
+-------                                  ----
+DEVPKEY_Device_ProblemCode                 31
+DEVPKEY_Device_ProblemStatus       3221225473
+DEVPKEY_Device_DriverVersion 3.11.12011.10041
+DEVPKEY_Device_Service                 WUDFRd
+DEVPKEY_Device_LowerFilters          {WinUsb}
+
+
+

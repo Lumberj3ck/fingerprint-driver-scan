@@ -1,0 +1,27 @@
+
+
+TimeCreated  : 12/12/2026 9:15:00 PM
+ProviderName : Microsoft-Windows-Kernel-PnP
+Id           : 219
+Message      : The driver \Driver\WUDFRd failed to load.
+               Device: USB\VID_04F3&PID_0903\6&1c4d2f9b&0&5
+               Status: 0xC0000365
+
+TimeCreated  : 12/12/2026 9:15:00 PM
+ProviderName : Microsoft-Windows-DriverFrameworks-UserMode
+Id           : 10118
+Message      : UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+
+TimeCreated  : 12/12/2026 9:00:12 PM
+ProviderName : Microsoft-Windows-UserPnp
+Id           : 20003
+Message      : Driver Management has concluded the process to add Service Serenum for Device Instance ID ACPI\PNP0501\1 with the following status: 0.
+
+TimeCreated  : 12/12/2026 9:00:12 PM
+ProviderName : Microsoft-Windows-UserPnp
+Id           : 20003
+Message      : Driver Management has concluded the process to add Service Serial for Device Instance ID ACPI\PNP0501\1 with the following status: 0.
+
+
+
+

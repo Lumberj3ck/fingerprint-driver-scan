@@ -1,0 +1,297 @@
+[Device Install Log]
+     OS Version = 10.0.26300
+     Service Pack = 0.0
+     Suite = 0x0100
+     ProductType = 1
+     Architecture = amd64
+
+[BeginLog]
+
+[Boot Session: 2026/12/12 21:01:26.500]
+
+>>>  [Setup Import Driver Package - C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\prnms009.Inf]
+>>>  Section start 2026/12/12 21:03:41.643
+      cmd: C:\WINDOWS\System32\spoolsv.exe
+     inf: Provider: Microsoft
+     inf: Class GUID: {4D36E979-E325-11CE-BFC1-08002BE10318}
+     inf: Driver Version: 06/21/2006,10.0.26100.4484
+     inf: Catalog File: prnms009.cat
+     ump: Import flags: 0x0000000D
+     pol: {Driver package policy check} 21:03:41.692
+     pol: {Driver package policy check - exit(0x00000000)} 21:03:41.692
+     sto: {Stage Driver Package: C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\prnms009.Inf} 21:03:41.694
+     inf:      Provider       = Microsoft
+     inf:      Class GUID     = {4d36e979-e325-11ce-bfc1-08002be10318}
+     inf:      Class Version  = 4.0
+     inf:      Driver Version = 06/21/2006,10.0.26100.4484
+     inf:      Catalog File   = prnms009.cat
+     inf:      Version Flags  = 0x00000003
+     inf:      {Query Configurability: C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\prnms009.Inf} 21:03:41.702
+     inf:           Driver package is fully isolated.
+     inf:           Driver package 'prnms009.Inf' is configurable.
+     inf:      {Query Configurability: exit(0x00000000)} 21:03:41.704
+     flq:      {FILE_QUEUE_COMMIT} 21:03:41.706
+     flq:           Copying 'C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\MPDW_devmode_map.xml' to 'C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\MPDW_devmode_map.xml'.
+     flq:           Copying 'C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\prnms009.cat' to 'C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\prnms009.cat'.
+     flq:           Copying 'C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\prnms009.Inf' to 'C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\prnms009.Inf'.
+     flq:           Copying 'C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\MPDW-PDC.xml' to 'C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\MPDW-PDC.xml'.
+     flq:           Copying 'C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\MPDW-manifest.ini' to 'C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\MPDW-manifest.ini'.
+     flq:           Copying 'C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\MPDW-pipelineconfig.xml' to 'C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\MPDW-pipelineconfig.xml'.
+     flq:           Copying 'C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\MPDW-constraints.js' to 'C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\MPDW-constraints.js'.
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 21:03:41.733
+     sto:      {DRIVERSTORE IMPORT VALIDATE} 21:03:41.736
+     sig:           Driver package catalog is valid.
+     sig:           {_VERIFY_FILE_SIGNATURE} 21:03:41.753
+     sig:                Key      = prnms009.Inf
+     sig:                FilePath = C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\prnms009.Inf
+     sig:                Catalog  = C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}\prnms009.cat
+     sig:                Success: File is signed in catalog.
+     sig:           {_VERIFY_FILE_SIGNATURE exit(0x00000000)} 21:03:41.781
+     sto:      {DRIVERSTORE IMPORT VALIDATE: exit(0x00000000)} 21:03:41.785
+     sig:      Signer Score  = 0x0D000003 (Inbox)
+     sig:      Signer Name   = Microsoft Windows
+     sto:      {Core Driver Package Import: prnms009.inf_amd64_8cdc889b3f73e3da} 21:03:41.789
+     sto:           {DRIVERSTORE IMPORT BEGIN} 21:03:41.791
+     sto:           {DRIVERSTORE IMPORT BEGIN: exit(0x00000000)} 21:03:41.791
+     cpy:           {Copy Directory: C:\WINDOWS\System32\DriverStore\Temp\{94a7757c-5965-c04c-8a1e-4a6711132b13}} 21:03:41.791
+     cpy:                Target Path = C:\WINDOWS\System32\DriverStore\FileRepository\prnms009.inf_amd64_8cdc889b3f73e3da
+     cpy:           {Copy Directory: exit(0x00000000)} 21:03:41.794
+     idb:           {Register Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\prnms009.inf_amd64_8cdc889b3f73e3da\prnms009.Inf} 21:03:41.802
+     idb:                Created driver package object 'prnms009.inf_amd64_8cdc889b3f73e3da' in DRIVERS database node.
+     idb:                Created driver INF file object 'oem0.inf' in DRIVERS database node.
+     idb:                Registered driver package 'prnms009.inf_amd64_8cdc889b3f73e3da' with 'oem0.inf'.
+     idb:           {Register Driver Package: exit(0x00000000)} 21:03:41.806
+     idb:           {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\prnms009.inf_amd64_8cdc889b3f73e3da\prnms009.Inf} 21:03:41.808
+     idb:                Activating driver package 'prnms009.inf_amd64_8cdc889b3f73e3da'.
+     cpy:                Published 'prnms009.inf_amd64_8cdc889b3f73e3da\prnms009.inf' to 'oem0.inf'.
+     idb:                Indexed 2 device IDs for 'prnms009.inf_amd64_8cdc889b3f73e3da'.
+     sto:                Flushed driver database node 'DRIVERS'. Time = 16 ms
+     sto:                Flushed driver database node 'SYSTEM'. Time = 15 ms
+     idb:           {Publish Driver Package: exit(0x00000000)} 21:03:41.848
+     sto:           {DRIVERSTORE IMPORT END} 21:03:41.852
+     dvi:                Flushed all driver package files to disk. Time = 4 ms
+     sig:                Installed catalog 'prnms009.cat' as 'oem0.cat'.
+     sto:           {DRIVERSTORE IMPORT END: exit(0x00000000)} 21:03:41.870
+     sto:      {Core Driver Package Import: exit(0x00000000)} 21:03:41.870
+     sto: {Stage Driver Package: exit(0x00000000)} 21:03:41.872
+<<<  Section end 2026/12/12 21:03:41.898
+<<<  [Exit status: SUCCESS]
+
+
+>>>  [Device Install (DiInstallDriver) - D:\WbfUsbDriver.inf]
+>>>  Section start 2026/12/12 21:11:06.307
+      cmd: "C:\WINDOWS\System32\InfDefaultInstall.exe" "D:\WbfUsbDriver.inf"
+     ndv: Flags: 0x00000000
+     ndv: INF path: D:\WbfUsbDriver.inf
+     dvs: {DrvSetupInstallDriver - D:\WbfUsbDriver.inf}
+     dvs:      Flags: 0x00000000
+     dvs:      {Driver Setup Import Driver Package: D:\WbfUsbDriver.inf} 21:11:06.321
+     sto:           {Copy Driver Package: D:\WbfUsbDriver.inf} 21:11:06.349
+     sto:                Driver Package = D:\WbfUsbDriver.inf
+     sto:                Flags          = 0x00000007
+     sto:                Destination    = C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}
+     sto:                Copying driver package files to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}'.
+     flq:                {FILE_QUEUE_COMMIT} 21:11:06.373
+     flq:                     Copying 'D:\VBSEngineAdapter.dll' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\VBSEngineAdapter.dll'.
+     flq:                     Copying 'D:\VBSSensorAdapter.dll' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\VBSSensorAdapter.dll'.
+     flq:                     Copying 'D:\WbfUsbDriver.cat' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\WbfUsbDriver.cat'.
+     flq:                     Copying 'D:\WbfUsbDriver.dll' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\WbfUsbDriver.dll'.
+     flq:                     Copying 'D:\WbfUsbDriver.inf' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\WbfUsbDriver.inf'.
+     flq:                     Copying 'D:\VBSStorageAdapter.dll' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\VBSStorageAdapter.dll'.
+     flq:                     Copying 'D:\EngineAdapter.dll' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\EngineAdapter.dll'.
+     flq:                     Copying 'D:\SensorAdapter.dll' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\SensorAdapter.dll'.
+     flq:                     Copying 'D:\StorageAdapter.dll' to 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\StorageAdapter.dll'.
+     flq:                {FILE_QUEUE_COMMIT - exit(0x00000000)} 21:11:06.701
+     sto:           {Copy Driver Package: exit(0x00000000)} 21:11:06.701
+     ump:           Import flags: 0x00040000
+     pol:           {Driver package policy check} 21:11:06.723
+     pol:           {Driver package policy check - exit(0x00000000)} 21:11:06.725
+     sto:           {Stage Driver Package: C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\WbfUsbDriver.inf} 21:11:06.725
+     inf:                Provider       = ELAN Finger Print
+     inf:                Class GUID     = {53d29ef7-377c-4d14-864b-eb3a85769359}
+     inf:                Driver Version = 03/14/2025,3.11.12011.10041
+     inf:                Catalog File   = WbfUsbDriver.cat
+     inf:                Version Flags  = 0x00000003
+     inf:                {Query Configurability: C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\WbfUsbDriver.inf} 21:11:06.746
+     inf:                     Driver package uses WDF.
+     inf:                     Driver package 'WbfUsbDriver.inf' is configurable.
+     inf:                {Query Configurability: exit(0x00000000)} 21:11:06.753
+     flq:                {FILE_QUEUE_COMMIT} 21:11:06.755
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\VBSEngineAdapter.dll' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\VBSEngineAdapter.dll'.
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\VBSSensorAdapter.dll' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\VBSSensorAdapter.dll'.
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\WbfUsbDriver.cat' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\WbfUsbDriver.cat'.
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\WbfUsbDriver.dll' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\WbfUsbDriver.dll'.
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\WbfUsbDriver.inf' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\WbfUsbDriver.inf'.
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\VBSStorageAdapter.dll' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\VBSStorageAdapter.dll'.
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\EngineAdapter.dll' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\EngineAdapter.dll'.
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\SensorAdapter.dll' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\SensorAdapter.dll'.
+     flq:                     Copying 'C:\Users\LUMBER~1\AppData\Local\Temp\{ab7e7947-5a48-704b-9d30-481037d80ad5}\StorageAdapter.dll' to 'C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\StorageAdapter.dll'.
+     flq:                {FILE_QUEUE_COMMIT - exit(0x00000000)} 21:11:07.121
+     sto:                {DRIVERSTORE IMPORT VALIDATE} 21:11:07.125
+     sig:                     Driver package catalog is valid.
+     sig:                     {_VERIFY_FILE_SIGNATURE} 21:11:07.139
+     sig:                          Key      = WbfUsbDriver.inf
+     sig:                          FilePath = C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\WbfUsbDriver.inf
+     sig:                          Catalog  = C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\WbfUsbDriver.cat
+     sig:                          Success: File is signed in catalog.
+     sig:                     {_VERIFY_FILE_SIGNATURE exit(0x00000000)} 21:11:07.164
+     sto:                {DRIVERSTORE IMPORT VALIDATE: exit(0x00000000)} 21:11:07.178
+     sig:                Catalog File: C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}\WbfUsbDriver.cat
+     sig:                Signer Score  = 0x0D000005 (WHQL)
+     sig:                Signer Name   = Microsoft Windows Hardware Compatibility Publisher
+     sig:                Submission ID = 30037450_13636309500006957_1152921505699012788
+     sto:                {Core Driver Package Import: wbfusbdriver.inf_amd64_e9bc757218ad9368} 21:11:07.194
+     sto:                     {DRIVERSTORE IMPORT BEGIN} 21:11:07.194
+     sto:                     {DRIVERSTORE IMPORT BEGIN: exit(0x00000000)} 21:11:07.194
+     cpy:                     {Copy Directory: C:\WINDOWS\System32\DriverStore\Temp\{ef99719b-1719-e047-9338-a96f4c58034a}} 21:11:07.194
+     cpy:                          Target Path = C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368
+     cpy:                     {Copy Directory: exit(0x00000000)} 21:11:07.200
+!    sto:                     Unable to compact directory 'C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368' using algorithm 2. Error = 0x00000005
+     idb:                     {Register Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\WbfUsbDriver.inf} 21:11:07.234
+     idb:                          Created driver package object 'wbfusbdriver.inf_amd64_e9bc757218ad9368' in DRIVERS database node.
+     idb:                          Created driver INF file object 'oem1.inf' in DRIVERS database node.
+     idb:                          Registered driver package 'wbfusbdriver.inf_amd64_e9bc757218ad9368' with 'oem1.inf'.
+     idb:                     {Register Driver Package: exit(0x00000000)} 21:11:07.240
+     idb:                     {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\WbfUsbDriver.inf} 21:11:07.240
+     idb:                          Activating driver package 'wbfusbdriver.inf_amd64_e9bc757218ad9368'.
+     cpy:                          Published 'wbfusbdriver.inf_amd64_e9bc757218ad9368\wbfusbdriver.inf' to 'oem1.inf'.
+     idb:                          Indexed 5 device IDs for 'wbfusbdriver.inf_amd64_e9bc757218ad9368'.
+     sto:                          Flushed driver database node 'DRIVERS'. Time = 0 ms
+     sto:                          Flushed driver database node 'SYSTEM'. Time = 15 ms
+     idb:                     {Publish Driver Package: exit(0x00000000)} 21:11:07.269
+     sto:                     {DRIVERSTORE IMPORT END} 21:11:07.273
+!    dvi:                          Unable to flush all driver package files to disk. Time = 0 ms, Error = 0x00000005
+     sig:                          Installed catalog 'WbfUsbDriver.cat' as 'oem1.cat'.
+     sto:                     {DRIVERSTORE IMPORT END: exit(0x00000000)} 21:11:07.291
+     sto:                {Core Driver Package Import: exit(0x00000000)} 21:11:07.293
+     sto:           {Stage Driver Package: exit(0x00000000)} 21:11:07.295
+     dvs:           Driver Package:
+     dvs:                Outcome        - Imported
+     dvs:                Driver INF     - wbfusbdriver.inf (oem1.inf)
+     dvs:                Class GUID     - {53d29ef7-377c-4d14-864b-eb3a85769359}
+     dvs:                Driver Version - 03/14/2025,3.11.12011.10041
+     dvs:      {Driver Setup Import Driver Package - exit (0x00000000)} 21:11:07.347
+     dvs:      {Driver Setup Update Device: USB\VID_04F3&PID_0903\6&1c4d2f9b&0&5} 21:11:07.348
+     utl:           {Select Drivers - USB\VID_04F3&PID_0903\6&1c4d2f9b&0&5} 21:11:07.350
+     utl:                Driver Node:
+     utl:                     Status         - Selected
+     utl:                     Driver INF     - oem1.inf (C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\wbfusbdriver.inf)
+     utl:                     Class GUID     - {53d29ef7-377c-4d14-864b-eb3a85769359}
+     utl:                     Driver Version - 03/14/2025,3.11.12011.10041
+     utl:                     Configuration  - USB\VID_04F3&PID_0903
+     utl:                     Driver Rank    - 00FF0001
+     utl:                     Signer Score   - WHQL (0D000005)
+     utl:                     Submission ID  - 30037450_13636309500006957_1152921505699012788
+     utl:                     Attributes     - Universal
+     utl:           {Select Drivers - exit(0x00000000} 21:11:07.357
+     dvs:           Installing best driver (oem1.inf) on device 'USB\VID_04F3&PID_0903\6&1c4d2f9b&0&5'.
+     ump:           {Plug and Play Service: Device Install for USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5}
+     dvi:                Install flags: 0x00010001
+     dvi:                {Core Device Install} 21:11:07.374
+     dvi:                     {Configure Device - USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5} 21:11:07.376
+     dvi:                          Device Status: 0x01806400 [0x1c - 0xc0000490]
+     dvi:                          Config Flags: 0x00000060
+     dvi:                          Parent Device: USB\ROOT_HUB30\5&1e461e56&0&0
+     sto:                          {Configure Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\wbfusbdriver.inf} 21:11:07.378
+     sto:                               Source Filter  = USB\VID_04F3&PID_0903
+     inf:                               Config Options = IsolationCompat
+     inf:                               Class GUID     = {53d29ef7-377c-4d14-864b-eb3a85769359}
+     inf:                               Class Options  = Configurable
+     inf:                               {Configure Driver: ELAN WBF Fingerprint Sensor}
+     inf:                                    Section Name = Biometric_Install_Win11.NT
+     inf:                                    {Add Service: WINUSB}
+     inf:                                         Start Type    = 3
+     inf:                                         Service Type  = 1
+     inf:                                         Error Control = 1
+     inf:                                         Image Path    = \SystemRoot\System32\drivers\WinUSB.SYS
+     inf:                                         Display Name  = WinUsb Driver
+     inf:                                         Description   = Generic driver for USB devices
+     inf:                                         Updated service 'WINUSB'.
+     inf:                                    {Add Service: exit(0x00000000)}
+     inf:                                    {Add Service: WUDFRd}
+     inf:                                         Flags         = 0x1FA
+     inf:                                         Start Type    = 3
+     inf:                                         Service Type  = 1
+     inf:                                         Error Control = 1
+     inf:                                         Image Path    = \SystemRoot\System32\drivers\WUDFRd.sys
+     inf:                                         Display Name  = Windows Driver Frameworks - User-mode Driver Framework Reflector
+     inf:                                         Leaving existing load order group (base).
+     inf:                                         Leaving existing display name (Windows Driver Foundation - User-mode Driver Framework Reflector).
+     inf:                                         Updated service 'WUDFRd'.
+     inf:                                         Leaving existing description (A kernel mode driver that uses message-based interprocess communication mechanism to communicate with the driver manager and host process to facilitate UMDF drivers).
+     inf:                                    {Add Service: exit(0x00000000)}
+     inf:                                    Hardware Id  = USB\VID_04F3&PID_0903
+     inf:                                    {Configure Driver Configuration: Biometric_Install_Win11.NT}
+     inf:                                         Service Name  = WUDFRd
+     inf:                                         Lower Filters = WinUsb
+     inf:                                         Declarative Filters = WINUSB
+     inf:                                         Included INFs = WINUSB.INF
+     inf:                                                         WUDFRD.inf
+     inf:                                         Config Flags  = 0x00000000
+     inf:                                    {Configure Driver Configuration: exit(0x00000000)}
+     inf:                               {Configure Driver: exit(0x00000000)}
+     flq:                               {FILE_QUEUE_COMMIT} 21:11:07.440
+     flq:                                    Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\WbfUsbDriver.dll' to 'C:\WINDOWS\System32\drivers\UMDF\WbfUsbDriver.dll'.
+     flq:                                    Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\EngineAdapter.dll' to 'C:\WINDOWS\System32\WinBioPlugins\EngineAdapter.dll'.
+     flq:                                    Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\SensorAdapter.dll' to 'C:\WINDOWS\System32\WinBioPlugins\SensorAdapter.dll'.
+     flq:                                    Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\StorageAdapter.dll' to 'C:\WINDOWS\System32\WinBioPlugins\StorageAdapter.dll'.
+     flq:                                    Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\VBSEngineAdapter.dll' to 'C:\WINDOWS\System32\WinBioPlugins\VBSEngineAdapter.dll'.
+     flq:                                    Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\VBSSensorAdapter.dll' to 'C:\WINDOWS\System32\WinBioPlugins\VBSSensorAdapter.dll'.
+     flq:                                    Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\wbfusbdriver.inf_amd64_e9bc757218ad9368\VBSStorageAdapter.dll' to 'C:\WINDOWS\System32\WinBioPlugins\VBSStorageAdapter.dll'.
+     flq:                                    Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\winusb.inf_amd64_b5e884606d4464fa\winusb.sys' to 'C:\WINDOWS\System32\drivers\winusb.sys'.
+     cpy:                                    Existing file 'C:\WINDOWS\System32\drivers\winusb.sys' remains unchanged.
+     flq:                               {FILE_QUEUE_COMMIT - exit(0x00000000)} 21:11:07.465
+     sto:                               Driver configuration complete.
+     dvi:                               Existing files modified, may need to restart related services.
+     sto:                          {Configure Driver Package: exit(0x00000bc3)} 21:11:07.467
+     dvi:                          Restart required for any devices using this driver.
+     dvi:                          Install Device: Configuring device. 21:11:07.469
+     dvi:                               Configuration: oem1.inf:USB\VID_04F3&PID_0903,*
+     dvi:                          Install Device: Configuring device completed. 21:11:07.473
+     dvi:                          Device Status: 0x01806000
+     dvi:                          {Restarting Devices} 21:11:07.477
+     dvi:                               Start: USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5
+!    dvi:                               Device 'USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5' not started: Device has problem: 0x1f (CM_PROB_FAILED_ADD), problem status: 0xc0000001.
+     dvi:                          {Restarting Devices exit} 21:11:08.143
+     dvi:                     {Configure Device - exit(0x00000000)} 21:11:08.143
+     dvi:                {Core Device Install - exit(0x00000000)} 21:11:08.145
+     ump:           {Plug and Play Service: Device Install exit(00000000)}
+     dvs:           {Install Related Drivers - USB\VID_04F3&PID_0903\6&1c4d2f9b&0&5} 21:11:08.149
+     dvs:           {Install Related Drivers: exit(0x00000000)} 21:11:08.151
+     dvs:      {Driver Setup Update Device - exit(0x00000000)} 21:11:08.151
+     dvs: {DrvSetupInstallDriver - exit(00000000)}
+<<<  Section end 2026/12/12 21:11:08.156
+<<<  [Exit status: SUCCESS]
+
+
+[Boot Session: 2026/12/12 21:14:58.500]
+
+>>>  [Device Install (DiShowUpdateDevice) - USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5]
+>>>  Section start 2026/12/12 21:15:47.776
+      cmd: "C:\WINDOWS\system32\mmc.exe" C:\WINDOWS\system32\devmgmt.msc
+     dvi: {DIF_UPDATEDRIVER_UI} 21:15:47.776
+     dvi:      Default installer: Enter 21:15:47.778
+     dvi:      Default installer: Exit
+     dvi: {DIF_UPDATEDRIVER_UI - exit(0xe000020e)} 21:15:47.778
+     ndv: {Update Driver Software Wizard - USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5}
+!    ndv:      Searching Windows Update has been disabled for the Update Wizard.
+!    ndv:      Policy has been set to prevent searching Windows Update for drivers.
+     ndv: {Update Driver Software Wizard exit(000004c7)}
+<<<  Section end 2026/12/12 21:15:56.052
+<<<  [Exit status: FAILURE(0x000004c7)]
+
+
+>>>  [Device Install (DiShowUpdateDevice) - USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5]
+>>>  Section start 2026/12/12 21:16:00.357
+      cmd: "C:\WINDOWS\system32\mmc.exe" C:\WINDOWS\system32\devmgmt.msc
+     dvi: {DIF_UPDATEDRIVER_UI} 21:16:00.357
+     dvi:      Default installer: Enter 21:16:00.359
+     dvi:      Default installer: Exit
+     dvi: {DIF_UPDATEDRIVER_UI - exit(0xe000020e)} 21:16:00.359
+     ndv: {Update Driver Software Wizard - USB\VID_04F3&PID_0903\6&1C4D2F9B&0&5}
+!    ndv:      Searching Windows Update has been disabled for the Update Wizard.
+!    ndv:      Policy has been set to prevent searching Windows Update for drivers.
+     ndv: {Update Driver Software Wizard exit(000004c7)}
+<<<  Section end 2026/12/12 21:17:40.098
+<<<  [Exit status: FAILURE(0x000004c7)]
+

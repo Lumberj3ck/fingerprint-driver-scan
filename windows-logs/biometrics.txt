@@ -1,0 +1,16 @@
+
+
+TimeCreated      : 12/12/2026 9:02:03 PM
+Id               : 1108
+LevelDisplayName : Verbose
+Message          : The Windows Biometric Service successfully created a Biometric Unit for sensor: Windows Hello Face Virtual Software Device (\Bootstrap\Virtual Sensors\{0527b250-7514-4321-8b68-41c65f956998})The sensor's mode is "Basic," its pool-type is "System," and it's isolated in a "Local 
+                   System" process.See the "Details" pane for additional information about the sensor's new configuration.
+
+TimeCreated      : 12/12/2026 9:02:03 PM
+Id               : 1600
+LevelDisplayName : Information
+Message          : The Windows Biometric Service failed to start its secure component.Reason for unavailability: 396.The operation failed with error: 0x80070032.
+
+
+
+
