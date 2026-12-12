@@ -115,7 +115,7 @@ def verify(tmpl, img):
 
 gallery = fpdata.load_label('right-index-enroll')
 genuine = fpdata.load_label('right-index-verify') + fpdata.load_label('right-index')
-impostor = fpdata.load_label('left-index')
+impostor = sum((fpdata.load_label(l) for l in ('left-index', 'right-middle', 'right-thumb', 'left-middle')), [])
 
 st, used = enroll(gallery)
 if st['err']:

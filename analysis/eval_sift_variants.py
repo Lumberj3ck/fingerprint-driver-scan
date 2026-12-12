@@ -93,7 +93,7 @@ def main():
     for k, enh, top in itertools.product([1, 5], [False, True], [1, 3]):
         gal = [feats(i, enh) for i in load_label_avg('right-index-enroll', k)]
         gen = [feats(i, enh) for i in load_label_avg('right-index-verify', k) + load_label_avg('right-index', k)]
-        imp = [feats(i, enh) for i in load_label_avg('left-index', k)]
+        imp = [feats(i, enh) for l in ('left-index', 'right-middle', 'right-thumb', 'left-middle') for i in load_label_avg(l, k)]
 
         def ps(f):
             s = sorted((score(f, g) for g in gal), reverse=True)
