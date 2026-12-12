@@ -1,5 +1,8 @@
 # Touches skipped by analysis/fpdata.py (path relative to dataset/, one per line, '#' = comment).
-# Likely mislabeled: match 4-6 right-index enrollment touches at one consistent position with ridge
-# correlation ~0.9 (stronger than typical genuine), while all other wrong-finger touches score < 5.
+# Recorded in "wrong finger" sessions but actually the right index: after sub-pixel alignment to the
+# right-index template their fine-detail (pores / ridge-edge) correlation is 0.66-0.80, like genuine
+# touches (0.58-0.85), while different fingers forced into their best alignment stay <= 0.32.
 left-index/20261212-221859/touch00
+left-index/20261212-221859/touch08
 left-index/20261212-221859/touch09
+other-finger-live/20261212-233614/touch01
