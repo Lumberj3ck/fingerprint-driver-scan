@@ -29,8 +29,8 @@ from elan0903 import Elan0903  # noqa: E402
 
 TEMPLATES = os.path.join(ROOT, 'templates')
 MIN_FG, MIN_SHARP = 0.35, 200000
-TARGET_AREA = 5.0      # covered area of the stitched map, in sensor areas (80x80)
-MIN_TOUCHES, MAX_TOUCHES = 12, 30
+TARGET_AREA = 2.0      # covered area of the largest stitched piece, in sensor areas (80x80)
+MIN_TOUCHES, MAX_TOUCHES = 12, 20  # matcher2: 12 well-spread touches gave 0/58 genuine rejects
 F_THRESHOLD = 0.55   # matcher2 fine-detail correlation; genuine ~0.6-0.85, different fingers <= ~0.48 so far
 
 
