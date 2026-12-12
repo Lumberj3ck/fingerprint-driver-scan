@@ -210,7 +210,7 @@ def main():
     c = sub.add_parser('capture', help='capture press images')
     c.add_argument('--label', required=True, help='e.g. right-index')
     c.add_argument('--touches', type=int, default=10)
-    c.add_argument('--frames', type=int, default=12, help='frames to read per touch')
+    c.add_argument('--frames', type=int, default=20, help='frames to read per touch (Windows reads ~20)')
     c.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dataset'))
     args = ap.parse_args()
     {'info': cmd_info, 'capture': cmd_capture}[args.cmd](args)
