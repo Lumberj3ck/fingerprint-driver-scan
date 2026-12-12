@@ -1,0 +1,3 @@
+# Give the logged-in desktop user access to the ELAN 04f3:0903 fingerprint reader (for linux/elan0903.py).
+# Install: sudo cp linux/70-elan-0903.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+SUBSYSTEM=="usb", ATTRS{idVendor}=="04f3", ATTRS{idProduct}=="0903", TAG+="uaccess"
