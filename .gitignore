@@ -1,0 +1,35 @@
+# Python / venv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Personal biometric captures, templates, and test storage
+dataset/*/
+templates/
+drivertest/*.variant
+ctest/template.f32
+
+# Large external datasets & archives (keep SHA256SUMS)
+external/raw/
+external/minex_repo/
+external/zips/*.zip
+
+# USB captures & Windows vendor binaries (keep patched READMEs)
+captures/
+windows-driver/*.cab
+windows-driver/elan-*/
+windows-driver/patched*/WbfUsbDriver.dll
+
+# Separate upstream git repo (libfprint)
+libfprint/
+
+# Compiled C test & Arch packaging build artifacts
+ctest/e0903test
+ctest/e0903test_pg
+ctest/e0903test_prof
+ctest/*.so
+ctest/*.o
+packaging/*/pkg/
+packaging/*/src/
+packaging/*/*.pkg.tar.*
