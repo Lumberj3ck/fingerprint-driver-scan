@@ -31,12 +31,22 @@ def best_frame(touch_dir, bg):
     return best
 
 
+def excluded():
+    path = os.path.join(ROOT, 'EXCLUDED.txt')
+    if not os.path.exists(path):
+        return set()
+    return {l.strip() for l in open(path) if l.strip() and not l.startswith('#')}
+
+
 def load_label(label):
-    """All touches of all sessions of a label -> list of (name, image)."""
+    """All touches of all sessions of a label -> list of (name, image). Skips dataset/EXCLUDED.txt."""
+    skip = excluded()
     out = []
     for sess in sorted(glob.glob(os.path.join(ROOT, label, '*'))):
         bg = load_raw(os.path.join(sess, 'background.raw'))
         for t in sorted(glob.glob(os.path.join(sess, 'touch*'))):
+            if f'{label}/{os.path.basename(sess)}/{os.path.basename(t)}' in skip:
+                continue
             img = best_frame(t, bg)
             if img is not None:
                 out.append((f'{label}/{os.path.basename(sess)}/{os.path.basename(t)}', img))

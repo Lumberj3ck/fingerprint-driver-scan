@@ -1,0 +1,5 @@
+# Touches skipped by analysis/fpdata.py (path relative to dataset/, one per line, '#' = comment).
+# Likely mislabeled: match 4-6 right-index enrollment touches at one consistent position with ridge
+# correlation ~0.9 (stronger than typical genuine), while all other wrong-finger touches score < 5.
+left-index/20261212-221859/touch00
+left-index/20261212-221859/touch09
