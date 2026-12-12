@@ -3,7 +3,8 @@
 # Run: sudo ./vm/setup-host.sh
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo: sudo $0"; exit 1; }
-USER_NAME=${SUDO_USER:?Run this via sudo from your normal user}
+USER_NAME=${SUDO_USER:-$(id -nu "${PKEXEC_UID:-x}" 2>/dev/null || true)}
+[[ -n $USER_NAME && $USER_NAME != root ]] || { echo "Run via sudo or pkexec from your normal user"; exit 1; }
 
 echo "==> Installing packages"
 pacman -S --needed --noconfirm \
@@ -23,7 +24,7 @@ chattr +C /var/lib/libvirt/images 2>/dev/null || true
 
 echo "==> Loading usbmon now and on every boot (lets Wireshark see USB traffic)"
 echo usbmon > /etc/modules-load.d/usbmon.conf
-modprobe usbmon
+modprobe usbmon 2>/dev/null || echo "   (usbmon can't load on the running kernel; it will load after a reboot)"
 
 echo
 echo "Done. Next: download the Windows 11 ISO, then run:"

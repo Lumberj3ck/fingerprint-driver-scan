@@ -17,5 +17,6 @@ OUT=$OUT_DIR/$(date +%Y%m%d-%H%M%S)-$LABEL.pcapng
 echo "Reader is bus $BUS, device $DEV. Capturing usbmon$BUS -> $OUT"
 echo "Wireshark filter for this device:  usb.bus_id == $BUS && usb.device_address == $DEV"
 echo "(If the driver resets the reader its address can change; check lsusb afterwards.)"
-trap 'chown "${SUDO_USER:-root}": "$OUT" 2>/dev/null || true; echo; echo "Saved $OUT"' EXIT
+OWNER=${SUDO_USER:-$(id -nu "${PKEXEC_UID:-0}" 2>/dev/null || echo root)}
+trap 'chown "$OWNER": "$OUT" 2>/dev/null || true; echo; echo "Saved $OUT"' EXIT
 dumpcap -q -i "usbmon$BUS" -w "$OUT"
