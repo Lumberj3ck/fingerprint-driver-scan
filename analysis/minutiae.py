@@ -35,7 +35,8 @@ def enhance(n, ridge):
         for i in range(N_ORI):
             th = i * np.pi / N_ORI
             # OpenCV's theta is the normal to the stripes -> ridge orientation + pi/2
-            k = cv2.getGaborKernel((17, 17), 3.5, th + np.pi / 2, PERIOD, 1.0, 0, ktype=cv2.CV_32F)
+            ks = int(2 * round(1.3 * PERIOD)) + 1          # 17 px at PERIOD 6.5
+            k = cv2.getGaborKernel((ks, ks), 0.54 * PERIOD, th + np.pi / 2, PERIOD, 1.0, 0, ktype=cv2.CV_32F)
             _kernels.append(k - k.mean())
     resp = np.stack([cv2.filter2D(n, cv2.CV_32F, k) for k in _kernels])
     idx = np.round(ridge / (np.pi / N_ORI)).astype(int) % N_ORI

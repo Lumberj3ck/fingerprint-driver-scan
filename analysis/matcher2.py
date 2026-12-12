@@ -17,8 +17,11 @@ import numpy as np
 import matcher
 import minutiae
 
-N_MIN = 0.80
+N_MIN = 0.50             # coarse ridge-correlation gate (tuned on external data: 0.8 rejected distorted genuine pairs)
 MIN_OVERLAP = 1500       # px of shared finger area (out of 6400)
+MOTION = 'affine'        # 'euclid' or 'affine' ECC refinement; affine absorbs slight skin stretch (limited to 12%)
+BLOCK = 0                # >0: fine-detail correlation per BLOCKxBLOCK block with local +-SHIFT px re-alignment
+SHIFT = 2
 ANGLES = range(-30, 31, 3)
 _win = cv2.createHanningWindow((80, 80), cv2.CV_32F)
 _term = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 60, 1e-5)
@@ -39,6 +42,30 @@ def _corr(a, b, m):
     a = a[m] - a[m].mean()
     b = b[m] - b[m].mean()
     return float((a * b).sum() / np.sqrt((a * a).sum() * (b * b).sum() + 1e-9))
+
+
+def _block_f(wr, gr, ov):
+    """Mean fine-detail correlation over blocks, each re-aligned by up to +-SHIFT px (absorbs skin distortion)."""
+    vals, wts = [], []
+    step = BLOCK // 2
+    for y in range(0, 80 - BLOCK + 1, step):
+        for x in range(0, 80 - BLOCK + 1, step):
+            m = ov[y:y + BLOCK, x:x + BLOCK]
+            if m.sum() < 0.6 * BLOCK * BLOCK:
+                continue
+            gb = gr[y:y + BLOCK, x:x + BLOCK]
+            best = -1.0
+            for dy in range(-SHIFT, SHIFT + 1):
+                for dx in range(-SHIFT, SHIFT + 1):
+                    y0, x0 = y + dy, x + dx
+                    if y0 < 0 or x0 < 0 or y0 + BLOCK > 80 or x0 + BLOCK > 80:
+                        continue
+                    best = max(best, _corr(wr[y0:y0 + BLOCK, x0:x0 + BLOCK], gb, m))
+            vals.append(best)
+            wts.append(m.sum())
+    if not vals:
+        return 0.0
+    return float(np.average(vals, weights=wts))
 
 
 def candidates(p, g):
@@ -64,8 +91,14 @@ def candidates(p, g):
 def refine(p, g, M):
     try:
         inv = cv2.invertAffineTransform(M).astype(np.float32)
-        _, w = cv2.findTransformECC(g.n, p.n, inv, cv2.MOTION_EUCLIDEAN, _term, p.mask.astype(np.uint8), 3)
-        return cv2.invertAffineTransform(w)
+        mode = cv2.MOTION_AFFINE if MOTION == 'affine' else cv2.MOTION_EUCLIDEAN
+        _, w = cv2.findTransformECC(g.n, p.n, inv, mode, _term, p.mask.astype(np.uint8), 3)
+        W = cv2.invertAffineTransform(w)
+        if MOTION == 'affine':          # reject implausible stretch (>12%) or shear
+            sv = np.linalg.svd(W[:, :2], compute_uv=False)
+            if sv.max() > 1.12 or sv.min() < 0.88:
+                return M
+        return W
     except cv2.error:
         return M
 
@@ -82,7 +115,8 @@ def compare(p, g):
         n = _corr(cv2.warpAffine(p.n, M, (80, 80)), g.n, ov)
         if n < N_MIN:
             continue
-        f = _corr(cv2.warpAffine(p.res, M, (80, 80)), g.res, ov)
+        wr = cv2.warpAffine(p.res, M, (80, 80))
+        f = _block_f(wr, g.res, ov) if BLOCK else _corr(wr, g.res, ov)
         if f > best[0]:
             best = (f, n, npx)
     return best
