@@ -23,6 +23,7 @@ ROOT = os.path.normpath(os.path.join(HERE, '..'))
 sys.path.insert(0, os.path.join(ROOT, 'analysis'))
 import fpdata    # noqa: E402
 import matcher   # noqa: E402
+import matcher2  # noqa: E402
 import mosaic    # noqa: E402
 from elan0903 import Elan0903  # noqa: E402
 
@@ -30,7 +31,7 @@ TEMPLATES = os.path.join(ROOT, 'templates')
 MIN_FG, MIN_SHARP = 0.35, 200000
 TARGET_AREA = 5.0      # covered area of the stitched map, in sensor areas (80x80)
 MIN_TOUCHES, MAX_TOUCHES = 12, 30
-THRESH_MARGIN, THRESH_FLOOR = 1.15, 12.0  # floor: the wrong-finger set is still small
+F_THRESHOLD = 0.55   # matcher2 fine-detail correlation; genuine ~0.6-0.85, different fingers <= ~0.48 so far
 
 
 # ------------------------------------------------------------------ capture
@@ -149,7 +150,7 @@ def cmd_enroll(args):
                 print(f'   retry: {why}')
                 continue
             imgs.append(img)
-            feats.append(matcher.Feat(img))
+            feats.append(matcher2.Feat(img))
             mo = mosaic.Mosaic(feats)
             idx, _, _, cov = mosaic.layout(mo, feats)
             new_area = cov.sum() / 6400
@@ -169,22 +170,24 @@ def cmd_enroll(args):
     finally:
         r.close()
 
-    print('\nCalibrating the threshold against the wrong-finger touches in dataset/ ...')
+    print('\nChecking the template against the wrong-finger touches in dataset/ ...')
     mo = mosaic.Mosaic(feats)
     imp = impostor_images(args.finger)
-    imp_scores = [mo.score(matcher.Feat(i)) for i in imp]
-    thr = max(THRESH_FLOOR, THRESH_MARGIN * max(imp_scores)) if imp_scores else 25.0
+    imp_scores = [matcher2.score(matcher2.Feat(i), feats) for i in imp]
+    thr = F_THRESHOLD
     os.makedirs(TEMPLATES, exist_ok=True)
     path = os.path.join(TEMPLATES, f'{args.finger}.npz')
     np.savez_compressed(path, images=np.stack(imgs), threshold=thr, created=time.time())
     mosaic.render(mo, feats, os.path.join(TEMPLATES, f'{args.finger}-map.png'))
-    print(f'  {len(imp)} wrong-finger touches, best score {max(imp_scores, default=0):.1f} -> threshold {thr:.1f}')
+    worst = max(imp_scores, default=0)
+    print(f'  {len(imp)} wrong-finger touches, best score {worst:.2f} (threshold {thr:.2f})'
+          + ('  WARNING: above threshold' if worst >= thr else ''))
 
     # how would the earlier recorded verify touches do against this template?
     old = [img for l in (f'{args.finger}-verify', args.finger) for _, img in fpdata.load_label(l)]
     old = [i for i in old if matcher.quality(i)[0] >= MIN_FG and matcher.quality(i)[1] >= MIN_SHARP]
     if old:
-        acc = sum(mo.score(matcher.Feat(i)) >= thr for i in old)
+        acc = sum(matcher2.score(matcher2.Feat(i), feats) >= thr for i in old)
         print(f'  earlier recorded touches of this finger: {acc}/{len(old)} accepted')
     print(f'Saved {path} ({len(imgs)} touches) and {args.finger}-map.png')
 
@@ -192,9 +195,8 @@ def cmd_enroll(args):
 def cmd_verify(args):
     path = os.path.join(TEMPLATES, f'{args.finger}.npz')
     t = np.load(path)
-    feats = [matcher.Feat(i) for i in t['images']]
-    mo = mosaic.Mosaic(feats)
-    thr = float(t['threshold'])
+    feats = [matcher2.Feat(i) for i in t['images']]
+    thr = F_THRESHOLD
     r = open_reader()
     rec = Recorder(args.label or f'{args.finger}-live', r.background_raw)
     acc = rej = 0
@@ -206,14 +208,14 @@ def cmd_verify(args):
                 print(f'   RETRY  ({why})')
                 continue
             t0 = time.time()
-            s = mo.score(matcher.Feat(img))
+            s = matcher2.score(matcher2.Feat(img), feats)
             dt = (time.time() - t0) * 1000
             if s >= thr:
                 acc += 1
-                print(f'   MATCH     score {s:5.1f} / threshold {thr:.1f}   ({dt:.0f} ms)')
+                print(f'   MATCH     score {s:.2f} / threshold {thr:.2f}   ({dt:.0f} ms)')
             else:
                 rej += 1
-                print(f'   NO MATCH  score {s:5.1f} / threshold {thr:.1f}   ({dt:.0f} ms)')
+                print(f'   NO MATCH  score {s:.2f} / threshold {thr:.2f}   ({dt:.0f} ms)')
     finally:
         r.close()
     print(f'\n{acc} matched, {rej} not matched, {args.touches - acc - rej} retries. Touches saved in {rec.dir}')
