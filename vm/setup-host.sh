@@ -26,6 +26,11 @@ echo "==> Loading usbmon now and on every boot (lets Wireshark see USB traffic)"
 echo usbmon > /etc/modules-load.d/usbmon.conf
 modprobe usbmon 2>/dev/null || echo "   (usbmon can't load on the running kernel; it will load after a reboot)"
 
+echo "==> Letting the wireshark group read usbmon, so captures don't need root"
+echo 'SUBSYSTEM=="usbmon", GROUP="wireshark", MODE="0640"' > /etc/udev/rules.d/50-usbmon-wireshark.rules
+udevadm control --reload
+udevadm trigger --subsystem-match=usbmon
+
 echo
 echo "Done. Next: download the Windows 11 ISO, then run:"
 echo "  sudo ./vm/create-vm.sh ~/Downloads/Win11_*.iso"
