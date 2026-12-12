@@ -77,3 +77,40 @@ class Mosaic:
                     tot += o[4]
             best = max(best, tot)
         return best
+
+
+def layout(mo, feats):
+    """Main (largest) piece of the mosaic in canvas coordinates.
+    Returns (indices, list of 2x3 transforms gallery->canvas, (W, H), coverage mask)."""
+    import cv2
+    from collections import Counter
+    main = Counter(mo.comp).most_common(1)[0][0]
+    idx = [i for i in range(len(feats)) if mo.comp[i] == main]
+    corners = np.array([[0, 0, 1], [80, 0, 1], [0, 80, 1], [80, 80, 1]], float).T
+    pts = np.hstack([(mo.A[i] @ corners)[:2] for i in idx])
+    x0, y0 = pts.min(1) - 2
+    x1, y1 = pts.max(1) + 2
+    W, H = int(x1 - x0), int(y1 - y0)
+    T, cov = [], np.zeros((H, W), np.uint8)
+    for i in idx:
+        A = mo.A[i][:2].copy()
+        A[:, 2] -= [x0, y0]
+        T.append(A)
+        cov |= cv2.warpAffine(feats[i].mask.astype(np.uint8), A, (W, H), flags=cv2.INTER_NEAREST)
+    return idx, T, (W, H), cov.astype(bool)
+
+
+def render(mo, feats, path, scale=3):
+    """Save the stitched fingerprint of the main piece as a PNG."""
+    import cv2
+    idx, T, (W, H), _ = layout(mo, feats)
+    acc = np.zeros((H, W), np.float32)
+    wsum = np.zeros((H, W), np.float32)
+    for i, A in zip(idx, T):
+        m = feats[i].mask.astype(np.float32)
+        acc += cv2.warpAffine(feats[i].n * m, A, (W, H))
+        wsum += cv2.warpAffine(m, A, (W, H))
+    img = np.where(wsum > 0.3, acc / np.maximum(wsum, 1e-3), 0)
+    u8 = np.clip(128 + 60 * img, 0, 255).astype(np.uint8)
+    u8[wsum <= 0.3] = 30
+    cv2.imwrite(path, cv2.resize(u8, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC))
