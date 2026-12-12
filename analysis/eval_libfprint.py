@@ -29,6 +29,7 @@ args = ap.parse_args()
 tmp = tempfile.mkdtemp(prefix='fpvirt-')
 sock_path = os.path.join(tmp, 'virtual-image.socket')
 os.environ['FP_VIRTUAL_IMAGE'] = sock_path
+os.environ['FP_VIRTUAL_IMAGE_HOT_SECONDS'] = '-1'  # disable simulated overheating (as libfprint's tests do)
 ctx = GLib.main_context_default()
 fctx = FPrint.Context()
 dev = next(d for d in fctx.get_devices() if d.get_driver() == 'virtual_image')
@@ -65,7 +66,7 @@ def wait_needed(timeout_ms=5000):
 def enroll(images):
     state = {'stage': 0, 'retries': 0, 'print': None, 'err': None}
 
-    def progress(d, stage, p, user, err):
+    def progress(d, stage, p, err, *user):
         if err:
             state['retries'] += 1
         state['stage'] = stage
@@ -78,7 +79,7 @@ def enroll(images):
 
     tmpl = FPrint.Print.new(dev)
     tmpl.props.finger = FPrint.Finger.RIGHT_INDEX
-    dev.enroll(tmpl, None, progress, None, done)
+    dev.enroll(tmpl, None, progress, tuple(), done)
     used = 0
     for _, img in images:
         if state['print'] or state['err']:
