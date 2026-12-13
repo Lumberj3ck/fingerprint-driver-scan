@@ -1,0 +1,8 @@
+# Python tools in linux/ and analysis/ (versions used during development)
+numpy>=2.0            # 2.5.5
+opencv-python-headless>=4.8   # 5.1.0
+pillow>=10            # 13.0
+pyusb>=1.2            # 1.3.1  (linux/: talk to the reader)
+scikit-image>=0.22    # 0.26   (analysis/minutiae.py)
+scipy>=1.11           # 1.18
+PyGObject>=3.46       # 3.58   (analysis/eval_libfprint.py only: libfprint via GObject introspection)
