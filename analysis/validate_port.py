@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""C port (ctest/libe0903.so) vs frozen Python matcher2 (M2 module): features and per-probe scores."""
+"""C port (ctest/libe0903.so, build with `make -C ctest`) vs the Python matcher2: features and per-probe scores
+on the own dataset. Run after every matcher change; scores should agree to ~1e-3 with 0 decision differences."""
 import ctypes, glob, os, sys, time
 import multiprocessing as mp
 import numpy as np
 import fpdata, matcher
-sys.path.insert(0, '/tmp/claude-1000/s/838490135253/scratchpad')
-import importlib; m2 = importlib.import_module(os.environ.get('M2', 'matcher2_frozen'))
+import importlib; m2 = importlib.import_module(os.environ.get('M2', 'matcher2'))   # M2=<module> for another variant
 
 lib = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ctest', 'libe0903.so'))
 lib.e0903_feat_size.restype = ctypes.c_size_t; lib.e0903_score.restype = ctypes.c_double

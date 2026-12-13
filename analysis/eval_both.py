@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Same protocols as eval4.py (T: fixed enroll gallery, B: 8 random 15-touch galleries, seed 0) for
   C  = shipped driver matcher (ctest/libe0903.so, threshold 0.55)
-  PY = current analysis/matcher2.py
+  PY = analysis/matcher2.py (or the module named by $M2)
+Usage: eval_both.py c|py
 and names of the top impostors so suspicious ones can be inspected."""
 import ctypes, glob, os, sys
 import multiprocessing as mp
 import numpy as np
 import fpdata, matcher
-# snapshot of agy's matcher2 (the live file may change while this runs)
-sys.path.insert(0, '/tmp/claude-1000/s/838490135253/scratchpad'); import importlib; matcher2 = importlib.import_module(os.environ.get('M2', 'matcher2_agy_0153'))
+# M2=<module>: compare another matcher2 variant (e.g. a frozen copy) importable from PYTHONPATH
+import importlib; matcher2 = importlib.import_module(os.environ.get('M2', 'matcher2'))
 
 LIB = os.path.join(os.path.dirname(__file__), '..', 'ctest', 'libe0903.so')
 which = sys.argv[1]
