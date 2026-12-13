@@ -36,3 +36,4 @@ ctest/*.o
 packaging/*/pkg/
 packaging/*/src/
 packaging/*/*.pkg.tar.*
+packaging/*/libfprint/
