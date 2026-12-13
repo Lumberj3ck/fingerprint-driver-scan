@@ -99,5 +99,5 @@ history. Keep it that way if you contribute: don't commit `dataset/`, `templates
 
 ## License
 
-MIT (see [LICENSE](LICENSE)), except the driver in `driver/`, which is LGPL-2.1-or-later like libfprint,
+MIT (see [LICENSE](LICENSE)), except the driver in `driver/`, which is LGPL-2.1-or-later like libfprint ([driver/LICENSE](driver/LICENSE)),
 which it is built into.

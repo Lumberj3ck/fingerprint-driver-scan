@@ -1,0 +1,7 @@
+The files in this directory (elan0903/elan0903.c, elan0903/e0903-match.c,
+elan0903/e0903-match.h, libfprint-integration.patch) are part of a libfprint driver
+and are licensed under the GNU Lesser General Public License, version 2.1 or (at
+your option) any later version, like libfprint itself:
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+The rest of the repository is MIT licensed, see ../LICENSE.
