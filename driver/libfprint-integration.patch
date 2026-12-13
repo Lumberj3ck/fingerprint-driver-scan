@@ -1,0 +1,37 @@
+diff --git a/libfprint/drivers/elan.h b/libfprint/drivers/elan.h
+index 6bbaae0..8ee3fff 100644
+--- a/libfprint/drivers/elan.h
++++ b/libfprint/drivers/elan.h
+@@ -163,7 +163,7 @@ static const struct elan_cmd stop_cmd = {
+ };
+ 
+ static const FpIdEntry elan_id_table[] = {
+-  {.vid = ELAN_VEND_ID,  .pid = 0x0903, .driver_data = ELAN_ALL_DEV},
++  /* 0x0903 is handled by the elan0903 driver (press capture, host matching) */
+   {.vid = ELAN_VEND_ID,  .pid = 0x0907, .driver_data = ELAN_0907},
+   {.vid = ELAN_VEND_ID,  .pid = 0x0c01, .driver_data = ELAN_ALL_DEV},
+   {.vid = ELAN_VEND_ID,  .pid = 0x0c02, .driver_data = ELAN_ALL_DEV},
+diff --git a/libfprint/meson.build b/libfprint/meson.build
+index f11533c..39e7ed9 100644
+--- a/libfprint/meson.build
++++ b/libfprint/meson.build
+@@ -121,6 +121,7 @@ driver_sources = {
+     'vfs0050' : files('drivers/vfs0050.c'),
+     'elan' : files('drivers/elan.c'),
+     'elanmoc' : files('drivers/elanmoc/elanmoc.c'),
++    'elan0903' : files('drivers/elan0903/elan0903.c', 'drivers/elan0903/e0903-match.c'),
+     'elanspi' : files('drivers/elanspi.c'),
+     'nb1010' : files('drivers/nb1010.c'),
+     'virtual_image' : files('drivers/virtual-image.c'),
+diff --git a/meson.build b/meson.build
+index ab09dc1..ead556d 100644
+--- a/meson.build
++++ b/meson.build
+@@ -136,6 +136,7 @@ drivers_info = {
+     'synaptics': {},
+     'elan': { 'endian_dependent': true },
+     'elanmoc': {},
++    'elan0903': {},
+     'uru4000': { 'helper': ['openssl'] },
+     'upektc': {},
+     'upeksonly': {},
