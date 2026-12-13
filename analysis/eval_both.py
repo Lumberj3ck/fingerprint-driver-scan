@@ -8,7 +8,7 @@ import multiprocessing as mp
 import numpy as np
 import fpdata, matcher
 # snapshot of agy's matcher2 (the live file may change while this runs)
-sys.path.insert(0, '/tmp/claude-1000/s/838490135253/scratchpad'); import matcher2_agy_0153 as matcher2
+sys.path.insert(0, '/tmp/claude-1000/s/838490135253/scratchpad'); import importlib; matcher2 = importlib.import_module(os.environ.get('M2', 'matcher2_agy_0153'))
 
 LIB = os.path.join(os.path.dirname(__file__), '..', 'ctest', 'libe0903.so')
 which = sys.argv[1]

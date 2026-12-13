@@ -3,7 +3,7 @@
 # Build:  makepkg -d   (meson comes from the project venv, see build())
 # Revert: pacman -S libfprint
 pkgname=libfprint-elan0903
-pkgver=1.94.100.e0903.1
+pkgver=1.94.100.e0903.2
 pkgrel=1
 pkgdesc="libfprint with a host-matching driver for the ELAN 04f3:0903 press sensor"
 arch=(x86_64)
