@@ -16,14 +16,34 @@ import fpdata
 EXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'external', 'raw')
 SETS = ['fvc2000_DB1_B', 'fvc2000_DB2_B', 'fvc2000_DB3_B', 'fvc2002_DB1_B', 'fvc2002_DB2_B', 'fvc2002_DB3_B',
         'fvc2004_DB1_B', 'fvc2004_DB2_B', 'fvc2004_DB3_B', 'neuro_crossmatch', 'neuro_uareu']
+NEW_SETS = ['l3sf_R1', 'l3sf_R2', 'l3sf_R3', 'l3sf_R4', 'minex3_hq', 'fvs']
+CLEAN_SETS = ['l3sf_R1', 'l3sf_R2', 'minex3_hq', 'fvs', 'neuro_uareu', 'neuro_crossmatch', 'fvc2002_DB2_B']
+
+
+def _set_dir(name):
+    if name.startswith('l3sf_'):
+        return os.path.join(EXT, 'l3sf', 'L3SF_V2', 'L3-SF', name.split('_', 1)[1])
+    return os.path.join(EXT, name)
 
 
 def fingers(name):
     """-> {finger_id: [image (float32, ridges dark as stored) sorted by impression]}"""
+    d = _set_dir(name)
+    files = []
+    for ext in ('*.tif', '*.png', '*.bmp'):
+        files.extend(glob.glob(os.path.join(d, ext)))
     out = {}
-    for f in sorted(glob.glob(os.path.join(EXT, name, '*.tif'))):
+    is_l3sf = name.startswith('l3sf_')
+    for f in sorted(files):
         parts = re.findall(r'\d+', os.path.basename(f))
-        fid, imp = '_'.join(parts[:-1]), int(parts[-1])
+        if len(parts) < 2:
+            continue
+        if is_l3sf and len(parts) == 3:
+            # <finger>_<session>_<imp>.png -> 10 impressions (session 1: 1..5, session 2: 6..10)
+            fid = parts[0]
+            imp = (int(parts[1]) - 1) * 5 + int(parts[2])
+        else:
+            fid, imp = '_'.join(parts[:-1]), int(parts[-1])
         img = cv2.imread(f, cv2.IMREAD_GRAYSCALE)
         if img is None:
             continue
@@ -34,7 +54,7 @@ def fingers(name):
 def ridge_period(img, mask=None):
     """Dominant ridge period (px) from the radial peak of the power spectrum of a central crop."""
     h, w = img.shape
-    s = min(h, w, 128)
+    s = min(h, w, 192)
     y0, x0 = (h - s) // 2, (w - s) // 2
     c = img[y0:y0 + s, x0:x0 + s].astype(np.float32)
     c = (c - c.mean()) * cv2.createHanningWindow((s, s), cv2.CV_32F)
@@ -42,7 +62,7 @@ def ridge_period(img, mask=None):
     P = np.abs(np.fft.fftshift(np.fft.fft2(c, (N, N)))) ** 2
     yy, xx = np.indices(P.shape)
     r = np.hypot(yy - N / 2, xx - N / 2)
-    band = (r > N / 20) & (r < N / 3)        # periods between 3 and 20 px
+    band = (r > N / 35) & (r < N / 3)        # periods between 3 and 35 px (supports 500-1200+ dpi)
     rb = np.round(r[band]).astype(int)
     prof = np.bincount(rb, P[band]) / np.maximum(np.bincount(rb), 1)
     k = int(np.argmax(prof))
