@@ -5,4 +5,5 @@
 left-index/20261212-221859/touch00
 left-index/20261212-221859/touch08
 left-index/20261212-221859/touch09
+other-finger-live/20261212-233614/touch00
 other-finger-live/20261212-233614/touch01
