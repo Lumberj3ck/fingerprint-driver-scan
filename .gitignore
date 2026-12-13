@@ -7,6 +7,9 @@ __pycache__/
 # Personal biometric captures, templates, and test storage
 dataset/*/
 templates/
+# Rendered fingerprint images (contact sheets, overlays)
+analysis/*.png
+*.pgm
 drivertest/*.variant
 ctest/template.f32
 
