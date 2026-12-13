@@ -1,0 +1,33 @@
+# Local package: stock libfprint 1.94.100 (all drivers) + the elan0903 host-matching driver
+# for the ELAN 04f3:0903 press sensor. Builds from the working tree in ../../libfprint.
+# Build:  makepkg -d   (meson comes from the project venv, see build())
+# Revert: pacman -S libfprint
+pkgname=libfprint-elan0903
+pkgver=1.94.100.e0903.1
+pkgrel=1
+pkgdesc="libfprint with a host-matching driver for the ELAN 04f3:0903 press sensor"
+arch=(x86_64)
+url="https://fprint.freedesktop.org/"
+license=(LGPL-2.1-or-later)
+depends=(glib2 glibc libgcc libgudev libgusb openssl pixman)
+makedepends=(meson ninja glib2-devel)
+provides=("libfprint=1.94.100" "libfprint-2.so=2-64")
+conflicts=(libfprint)
+options=(!debug)
+
+_proj=/home/lumberj3ck/code/probe/fingerprint-driver-scan
+_tree=$_proj/libfprint
+
+build() {
+  export PATH="$_proj/.venv/bin:$PATH"
+  meson setup build "$_tree" \
+    --prefix=/usr --libexecdir=lib --sbindir=bin --buildtype=release \
+    -Ddoc=false -Dintrospection=false -Dgtk-examples=false -Dinstalled-tests=false \
+    -Dudev_rules=enabled -Dudev_hwdb=enabled
+  meson compile -C build
+}
+
+package() {
+  export PATH="$_proj/.venv/bin:$PATH"
+  meson install -C build --destdir "$pkgdir" --no-rebuild
+}
